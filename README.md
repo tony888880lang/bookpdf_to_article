@@ -26,8 +26,8 @@
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/tony888880lang/zlibrary_pdf_blog_skill.git
-cd zlibrary_pdf_blog_skill
+git clone https://github.com/tony888880lang/bookpdf_to_article.git
+cd bookpdf_to_article
 ```
 
 ### 2. 安装依赖
