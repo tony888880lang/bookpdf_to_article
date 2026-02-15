@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# PDF电子书转博客文章一键脚本
+# 用法: ./convert input.pdf [output_dir]
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+if [ -z "$1" ]; then
+    echo "用法: ./convert <PDF文件路径> [输出目录]"
+    echo ""
+    echo "示例:"
+    echo "  ./convert input.pdf"
+    echo "  ./convert input.pdf ./my_output"
+    exit 1
+fi
+
+PDF_PATH="$1"
+OUTPUT_DIR="$2"
+
+if [ ! -f "$PDF_PATH" ]; then
+    echo "错误: PDF文件不存在: $PDF_PATH"
+    exit 1
+fi
+
+cd "$SCRIPT_DIR"
+
+if [ -n "$OUTPUT_DIR" ]; then
+    python3 src/main.py "$PDF_PATH" -o "$OUTPUT_DIR"
+else
+    python3 src/main.py "$PDF_PATH"
+fi
